@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deshal-page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="deshal-style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+
+    <style>
+      .carousel-indicators [data-bs-target] {
+        width: 12px;        /* গোল করার জন্য equal width & height */
+        height: 12px;
+        border-radius: 50%; /* circle বানাবে */
+        background-color: #000; /* color */
+        opacity: 0.5;
+      }
+
+      .carousel-indicators .active {
+        opacity: 1;
+        background-color: #000; /* active color */
+      }
+      .carousel-control-prev-icon,
+      .carousel-control-next-icon {
+        filter: invert(1); /* সাদা → কালো */
+      }
+      .video-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+.video-background iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+      
+      .navbar-bottom-shadow {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+      }
+
+      .category-card {
+        overflow: hidden;
+      }
+
+      .category-content {
+        z-index: 2;
+      }
+
+      .category-title {
+        color: #fff;
+        font-weight: bold;
+        text-transform: uppercase;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+        margin-bottom: 8px;
+      }
+      .icon-fix {
+        font-size: 32px;
+        line-height: 32px;
+        vertical-align: middle;
+      }
+
+      .item:hover {
+  color: black;
+  font-weight: 850;
+  font-family: Poppins, sans-serif;
+}
+.custom-navbar {
+  border-bottom: 2px solid #050505;
+  height: 60px;
+  padding: 0px !important;
+  /* position: sticky; */
+  top: 0;
+  z-index: 1050;
+  
+}
+
+.custom-navbar .navbar-brand img {
+  height: 60px;   /* logo ছোট করলে সুন্দর দেখাবে */
+  width: auto;
+}
+
+
+    </style>
+  </head>
+
+  <body>
+    <div class="sticky-top">
+
+      <!-- first nav e icons -->
+      <nav class="navbar navbar-expand-lg bg-white navbar-bottom-shadow border-bottom custom-navbar">
+
+        
+        <div class="container-fluid">
+          <!-- Left Icons -->
+          <div class="d-flex align-items-center">
+            <i class="bi bi-list text-dark icon-fix me-2"></i>
+            <i class="bi bi-geo-alt-fill text-dark icon-fix"></i>
+          </div>
+          
+          <!-- Center Logo -->
+          <a class="navbar-brand mx-auto" href="#">
+            <img
+            src="pictures/DeshalMain.png"
+            alt=""
+            style="width: 80px; height: 59px"
+            />
+          </a>
+          
+          <!-- Right Icons -->
+          <div class="d-flex align-items-center">
+            <button class="btn btn-link text-dark">
+              <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              >
+              <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
+            </svg>
+          </button>
+          
+          <a
+          class="btn btn-link text-dark d-none d-sm-inline-block"
+          href="/profile?tab=4"
+          >
+          <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+            >
+            <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+            ></path>
+          </svg>
+        </a>
+        
+        <button class="btn btn-link text-dark">
+          <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              >
+              <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+              ></path>
+            </svg>
+          </button>
+          
+          <button class="btn btn-link text-dark">
+            <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            >
+            <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  
+  
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary" style="padding-top: 10px;z-index: 2;">
+      <div class="container-fluid">
+        <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+        <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown position-static">
+            <a class="nav-link dropdown-toggle fw-bold " href="#" 
+            data-bs-toggle="dropdown">
+            Women
+          </a>
+          
+          <!-- Mega Menu=>    women part -->
+          <div class="dropdown-menu w-100 mt-0 border-0 shadow" style="text-decoration: none;">
+            <div class="container py-4">
+              <div class="row">
+                
+                <!-- Column 1 -->
+                          <div class="col-md-4">
+                            <h4 class="text-danger fw-bold"><a href="desal-women-part.html" class="text-danger fw-bold" style="text-decoration: none;">Saree </a></h4>
+                            <ul style="list-style-type: none;" > <li> <a class="dropdown-item" href="#">Moslin</a></li>
+                              <li><a class="dropdown-item" href="#">Silk</a></li>
+                              <li><a class="dropdown-item" href="#">Jamdani</a></li>
+                            <li><a class="dropdown-item" href="#">Katan</a></li>
+                            <li><a class="dropdown-item" href="#">Hand Embroidery</a> 
+                              <ul style="list-style-type: none;"> 
+                                  <li><a class="dropdown-item " href="#">Half Silk</a></li>
+                                  <li><a class="dropdown-item" href="#">Cotton</a></li>
+                                </ul>
+                              </li>
+                              <li><a class="dropdown-item" href="#">Cotton</a>
+                                <ul style="list-style-type: none;"> 
+                                  <li>Plain Saree</li>
+                                  <li>Block Print</li>
+                                  <li>Vegetable Dye</li>
+                                  <li>Tie DYE</li>
+                              </ul> 
+                            </li>
+                          </ul>
+                        </div>
+                        
+                        
+                      
+                        <!-- Column 2 -->
+                        <div class="col-md-4">
+                          
+                          <!-- <h6 class="text-danger fw-bold">Salwar Kameez</h6> -->
+                          <ul style="list-style-type: none;"> <li> <a  class="dropdown-item" href="#">Moslin</a></li>
+                            <a class="dropdown-item" href="#">Cotton</a>
+                            <a class="dropdown-item" href="#">Silk</a>
+                            
+                            <h4 class="text-danger fw-bold mt-3"  > <a href="https://www.deshal.net/women/kurti" class="text-danger fw-bold" style="text-decoration: none;">Kurti</a></h4>
+                            <a class="dropdown-item" href="#">Frock</a>
+                            <a class="dropdown-item" href="#">Tops</a>
+                            <a class="dropdown-item" href="#">Kaftan</a>
+                          </div>
+                          
+                          <!-- Column 3 -->
+                          <div class="col-md-4">
+                            <h4 class="text-danger fw-bold">Pant</h4>
+                            <a class="dropdown-item" href="#">Harem Pant</a>
+                            <a class="dropdown-item" href="#">Leggings</a>
+                            
+                            <h4 class="text-danger fw-bold mt-3">Others</h4>
+                            <a class="dropdown-item" href="#">Orna</a>
+                            <a class="dropdown-item" href="#">Skirt</a>
+                            <a class="dropdown-item" href="#">T-Shirt</a>
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  
+                  <!-- men part -->
+                  <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle fw-bold" data-bs-toggle="dropdown" href="#">Men</a>
+                    <div class="dropdown-menu w-100 mt-0 border-0 shadow">
+                      <div class="container py-4">
+                        <div class="row">
+                          
+                          <!-- Column 1 -->
+                          <div class="col-md-4">
+                            <h6  class="text-danger fw-bold"> <a href="https://www.deshal.net/men" style="text-decoration: none; color: red;">Panjabi</a></h6>
+                            <a class="dropdown-item" href="#">Shirt</a>
+                            <a class="dropdown-item" href="#">Cotton</a>
+                            <!-- <a class="dropdown-item" href="#">Jamdani</a>
+                            <a class="dropdown-item" href="#">Katan</a>
+                            <a class="dropdown-item" href="#">Cotton</a> -->
+                          </div>
+                          
+                          <!-- Column 2 -->
+                          <div class="col-md-4">
+                            <h6 class="text-danger fw-bold">Linen</h6>
+                            <a class="dropdown-item" href="#">T-shirt</a>
+                            <a class="dropdown-item" href="#">Fotua</a>
+                            
+                            <!-- <h6 class="text-danger fw-bold mt-3">Kurti</h6>
+                            <a class="dropdown-item" href="#">Frock</a>
+                            <a class="dropdown-item" href="#">Tops</a>
+                            <a class="dropdown-item" href="#">Kaftan</a> -->
+                          </div>
+                          
+                          <!-- Column 3 -->
+                          <div class="col-md-4">
+                            <h6 class="text-danger fw-bold">Pant</h6>
+                            <a class="dropdown-item" href="#">Harem Pant</a>
+                            <a class="dropdown-item" href="#">Leggings</a>
+                            
+                            <!-- <h6 class="text-danger fw-bold mt-3">Others</h6> -->
+                            <a class="dropdown-item" href="#">Coaty</a>
+                            <a class="dropdown-item" href="#">Lungi</a>
+                            <a class="dropdown-item" href="#">Shawl</a>
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                    
+
+                    <!-- kids  part -->
+                  </li>
+                  <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle fw-bold" href="#" 
+                    data-bs-toggle="dropdown">Kids</a>
+                    <div class="dropdown-menu w-100 mt-0 border-0 shadow">
+                      <div class="container py-4">
+                        <div class="row">
+                          
+                          <!-- Column 1 -->
+                          <div class="col-md-4">
+                            <a style="text-decoration: none;" class="text-danger fw-bold">BOYS</a>
+                            <a class="dropdown-item" href="#">Panjabi</a>
+                            <a class="dropdown-item" href="#">Fotua</a>
+                            <a class="dropdown-item" href="#">T-Shirt</a>
+                            <a class="dropdown-item" href="#">Pant</a>
+                          
+                          </div>
+                          
+                          <!-- Column 2 -->
+                          <div class="col-md-4">
+                            <a style="text-decoration: none;" class="text-danger fw-bold">GIRLS</a>
+                            <a class="dropdown-item" href="#">Shewar Kameex</a>
+                            <a class="dropdown-item" href="#">Two-Piece</a>
+                            <a class="dropdown-item" href="#">Frock</a>
+                            <a class="dropdown-item" href="#">Tops</a>
+
+                          </div>
+                          
+                          <!-- Column 3 -->
+                          <div class="col-md-4">
+                            <a style="text-decoration: none;" class="text-danger fw-bold">PANT</a>
+                            <a class="dropdown-item" href="#">Mini Skirt</a>
+                            <a class="dropdown-item" href="#">Leggings</a>
+                            <a style="text-decoration: none;" class="text-danger fw-bold mt-3">Others</a>
+                          
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="nav-item dropdown position-static">
+              <a class="nav-link dropdown-toggle fw-bold" href="#" 
+              data-bs-toggle="dropdown">Accessories</a>
+              <div class="dropdown-menu w-100 mt-0 border-0 shadow">
+                <div class="container py-4">
+                  <div class="row">
+                    
+                    <!-- Column 1 -->
+                    <div class="col-md-4">
+                      <a style="text-decoration: none;" class="text-danger fw-bold">JAWELLERY</a>
+                            <a class="dropdown-item" href="#">Necklace Set</a>
+                            <a class="dropdown-item" href="#">Necklace</a>
+                            <a class="dropdown-item" href="#">Rings</a>
+                            <a class="dropdown-item" href="#">Earring</a>
+                            
+                          </div>
+                          
+                          <!-- Column 2 -->
+                          <div class="col-md-4">
+                            <!-- <h6 class="text-danger fw-bold">Salwar Kameez</h6> -->
+                            <a class="dropdown-item" href="#">Bangle</a>
+                            <a class="dropdown-item" href="#">Kharu</a>
+                            
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold mt-3">BAGS</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold ">SHOES</a>
+                            <a style="text-decoration: none;" class="text-danger fw-bold mt-3">GIFTS CARD</a>
+                            
+                          </div>
+                          
+                          <!-- Column 3 -->
+                          <div class="col-md-4">
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">FOOTWEAR</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">JAWELLERY BOX</a>
+                            <a style="text-decoration: none;" class="text-danger fw-bold">BELT</a>
+                           
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle fw-bold" href="#" 
+                    data-bs-toggle="dropdown">Home Decor</a>
+                    <div class="dropdown-menu w-100 mt-0 border-0 shadow">
+                      <div class="container py-4">
+                        <div class="row">
+                          
+                          <!-- Column 1 -->
+                          <div class="col-md-4">
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">CUSHION COVER</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">PLACEMAT</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">PLACEMAT WITH NAPKIN</a>
+                            <a style="text-decoration: none; " class="text-danger fw-bold">BEDSHII</a>
+                           
+                          </div>
+                          
+                          <!-- Column 2 -->
+                          <div class="col-md-4">
+                             <a style="text-decoration: none; display: block;" class="text-danger fw-bold">TABLE RUNNER</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">SHATARANJI</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">DOOR MAT</a>
+                            <a style="text-decoration: none; " class="text-danger fw-bold">LIGHTS</a>
+                           
+                           
+                          </div>
+                          
+                          <!-- Column 3 -->
+                          <div class="col-md-4">
+                             <a style="text-decoration: none; display: block;" class="text-danger fw-bold">JOOT BUSKET</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">WALMET</a>
+                            <a style="text-decoration: none;" class="text-danger fw-bold">MIRROR</a>
+                           
+                           
+                           
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown position-static">
+                    <a style="color: darkred;" class="nav-link dropdown-toggle fw-bold" href="#" 
+                    data-bs-toggle="dropdown">NOYA</a>
+                    <div class="dropdown-menu w-100 mt-0 border-0 shadow">
+                      <div class="container py-4">
+                        <div class="row">
+                          
+                          <!-- Column 1 -->
+                          <div class="col-md-4">
+                            <h6 class="text-danger fw-bold">Saree</h6>
+                            <a class="dropdown-item" href="#">Moslin</a>
+                            <a class="dropdown-item" href="#">Silk</a>
+                            <a class="dropdown-item" href="#">Jamdani</a>
+                            <a class="dropdown-item" href="#">Katan</a>
+                            <a class="dropdown-item" href="#">Cotton</a>
+                          </div>
+                          
+                          <!-- Column 2 -->
+                          <div class="col-md-4">
+                            <h6 class="text-danger fw-bold">Salwar Kameez</h6>
+                            <a class="dropdown-item" href="#">Cotton</a>
+                            <a class="dropdown-item" href="#">Silk</a>
+                            
+                            <h6 class="text-danger fw-bold mt-3">Kurti</h6>
+                            <a class="dropdown-item" href="#">Frock</a>
+                            <a class="dropdown-item" href="#">Tops</a>
+                            <a class="dropdown-item" href="#">Kaftan</a>
+                          </div>
+                          
+                          <!-- Column 3 -->
+                          <div class="col-md-4">
+                            <h6 class="text-danger fw-bold">Pant</h6>
+                            <a class="dropdown-item" href="#">Harem Pant</a>
+                            <a class="dropdown-item" href="#">Leggings</a>
+                            
+                            <h6 class="text-danger fw-bold mt-3">Others</h6>
+                            <a class="dropdown-item" href="#">Orna</a>
+                            <a class="dropdown-item" href="#">Skirt</a>
+                            <a class="dropdown-item" href="#">T-Shirt</a>
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown position-static">
+                    <a class="nav-link dropdown-toggle fw-bold" href="#" 
+                    data-bs-toggle="dropdown">About Us</a>
+                    <div class="dropdown-menu w-100 mt-0 border-0 shadow">
+                      <div class="container py-4">
+                        <div class="row">
+                          
+                          <!-- Column 1 -->
+                          <div class="col-md-4">
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">BRAND PROFILE</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">OUTLET LOCATIONS</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">TREMS & CONDITION</a>
+                            <a style="text-decoration: none; " class="text-danger fw-bold">BEDSHII</a>
+                          </div>
+                          
+                          <!-- Column 2 -->
+                          <div class="col-md-4">
+                           <a style="text-decoration: none; display: block;" class="text-danger fw-bold">SHIPPING POLICY</a>
+                            <a style="text-decoration: none; display: block;" class="text-danger fw-bold">EXCHANGE POLICY</a>
+                            <a style="text-decoration: none; " class="text-danger fw-bold">CONTANT US</a>
+                           
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown position-static">
+              <a class="nav-link" href="#">
+                স্ব By Deshal
+              </a>
+            </li>
+            
+            
+            <!-- <li class="nav-item dropdown">
+              <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >
+              Collection
+            </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li>
+                  <hr class="dropdown-divider" />
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#">Something else here</a>
+                </li>
+              </ul>
+            </li> -->
+            
+            
+            
+            
+            <!-- <li class="nav-item">
+              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </li> -->
+          </ul>
+          <!-- <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form> -->
+        </div>
+      </div>
+    </nav>
+  </div>
+    
+    <div>
+      <img
+        style="width: 100%; height: auto"
+        src="pictures/Deshal-cover1.jpeg"
+        alt=""
+      />
+    </div>
+
+    <div class="row" style="padding: 20px">
+      <!-- Card 1 -->
+      <div class="col-4">
+        <div class="category-card position-relative text-center">
+          <div
+            class="category-content position-absolute bottom-0 start-50 translate-middle-x mb-3"
+          >
+            <h5 class="category-title">Kurta</h5>
+            <a href="#" class="btn btn-primary btn-sm">View Products</a>
+          </div>
+          <img
+            src="pictures/crad-pic1.jpg"
+            class="img-fluid w-100"
+            alt="category"
+          />
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-4">
+        <div class="category-card position-relative text-center">
+          <div
+            class="category-content position-absolute bottom-0 start-50 translate-middle-x mb-3"
+          >
+            <h5 class="category-title">Panjabi</h5>
+            <a href="#" class="btn btn-primary btn-sm">View Products</a>
+          </div>
+          <img
+            src="pictures/crad-pic2.jpg"
+            class="img-fluid w-100"
+            alt="category"
+          />
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-4">
+        <div class="category-card position-relative text-center">
+          <div
+            class="category-content position-absolute bottom-0 start-50 translate-middle-x mb-3"
+          >
+            <h5 class="category-title">Kids</h5>
+            <a href="#" class="btn btn-primary btn-sm">View Products</a>
+          </div>
+          <img
+            src="pictures/card-pic3.jpg"
+            class="img-fluid w-100"
+            alt="category"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- cover-2 -->
+    <div class="category-card position-relative text-center">
+      <div
+        class="category-content position-absolute bottom-0 start-50 translate-middle-x mb-3"
+      >
+        <h5 style="font-size: 30px;" class="category-title">Accessories</h5>
+        <a href="#" style="font-size: 15px; text-transform: uppercase; padding: 10px;" class="btn btn-danger  btn-sm">View Products</a>
+      </div>
+      <img style="width: 100%; height: auto" src="pictures/cover2.jpg" alt="" />
+    </div>
+    
+    <!-- cover-3 -->
+    <div class="container-fluid ">
+      <div class="category-card text-center">
+            
+          <img class="img-fluid w-100" src="pictures/HOME-DECOR_MAIN.jpg" alt="Accessories">
+            
+            <div class="category-content">
+              <h5 class="category-title">Accessories</h5>
+              <a href="#" class="btn btn-danger btn-sm">View Products</a>
+            </div>
+      </div>
+    </div>
+    
+
+
+<!-- carusels part -->
+
+<div id="carouselExampleIndicators" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button class="" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="pictures/cover-3.webp" class="d-block w-100" alt="...">
+            <div class="category-content">
+              
+              <a href="#"   class="btn btn-danger btn-sm">View Products</a>
+            </div>
+    </div>
+    <div class="carousel-item">
+      <img src="pictures/cover-4.webp" class="d-block w-100" alt="...">
+            <div class="category-content">
+              
+              <a href="#" class="btn btn-danger btn-sm">View Products</a>
+            </div>
+    </div>
+    <div class="carousel-item">
+      <img src="pictures/cover-5.webp" class="d-block w-100" alt="...">
+            <div class="category-content">
+              
+              <a href="#" class="btn btn-danger btn-sm">View Products</a>
+            </div>
+    </div>
+    <div class="carousel-item">
+      <img src="pictures/cover-6.webp" class="d-block w-100" alt="...">
+            <div class="category-content">
+              
+              <a href="#" class="btn btn-danger btn-sm">View Products</a>
+            </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev " type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- site-vdo-part -->
+    <div class="video-background  position-relative text-center" style="width: 100% !important; height: 100vh;">
+  <iframe 
+    src="https://www.youtube.com/embed/b88e5XRlcW8" title="দেশাল-এর ঈদ কালেকশন" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    frameborder="0"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+    <!-- footer part -->
+    <hr
+      class="hr"
+      style="
+        width: 100%;
+        height: 3px;
+        margin-top: 10px;
+        border: 1px solid rgb(122, 121, 120);
+        background-color: rgb(122, 121, 120);
+        display: block;
+      "
+    />
+    <div class="container-fluid">
+      
+      
+      <div class="row">
+        <h3
+          class="text-center align-items-center pt-6"
+          style="
+            color: rgb(160, 10, 40);
+            margin-top: -10px;
+            font-size: 25px;
+            padding: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+          "
+        >
+          Handcrafted ethnic luxury clothing inspired by bengali nostalgia and
+          mythology
+        </h3>
+      </div>
+      <div class="row">
+        <hr
+          class="hr"
+          style="
+            width: 80%;
+            height: 5px;
+            margin: auto;
+            border: 1px solid rgb(122, 121, 120);
+            background-color: rgb(122, 121, 120);
+            display: block;
+          "
+        />
+      </div>
+    </div>
+
+    <!-- footer er row > col-->
+
+    <div class="container-fluid mt-5">
+      <div class="row">
+        <div class="col-4 text-center">
+          <p>
+            <a href="#" style="font-size: 20px;" class="fw-bold link-dark link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">
+              About us
+            </a> 
+          </p>
+
+          <p >
+            <a
+              href="#" 
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >Brand Profile
+            </a>
+          </p>
+
+          <p>
+            <a
+              href="#"
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >outlet location</a
+            >
+          </p>
+
+          <p>
+            <a
+              href="#"
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >contact us</a
+            >
+          </p>
+        </div>
+
+
+        <!-- 2nd col -->
+        <div class="col-4 text-center">
+          <p>
+            <a
+              href="#"  style="font-size: 20px"
+              class="fw-bold link-dark link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
+              >Policies</a
+            >
+          </p>
+          <p>
+            <a
+              href="#"
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >Polivacy Policy
+            </a>
+          </p>
+
+          <p>
+            <a
+              href="#"
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >Terms And Conditions</a
+            >
+          </p>
+
+          
+        </div>
+
+
+        <!-- 3rd col -->
+        <div class="col-4 text-center">
+          <p>
+            <a
+              href="#"  style="font-size: 20px"
+              class="fw-bold link-dark link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
+              >Policies</a
+            >
+          </p>
+          <p>
+            <a
+              href="#"
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >Shipping Policy
+            </a>
+          </p>
+
+          
+
+          <p>
+            <a
+              href="#"
+              class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+              >Exchange Policy</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- footer row>col 2 -->
+
+    <div class="container-fluid">
+      <div class="row">
+        <h4
+          class="text-center align-items-center pt-6"
+          style="
+            color: rgb(16, 3, 6);
+            margin-top: -10px;
+            font-size: 25px;
+            padding: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+          "
+        >
+          Follow us for latest updates
+        </h4> 
+        <div class="d-flex justify-content-center align-items-center gap-4">
+          <i class="bi bi-facebook " style="font-size: 25px;"></i>
+          <i class="bi bi-instagram" style="font-size: 25px;"></i>
+          <i class="bi bi-youtube" style="font-size: 25px;"></i>
+      </div>
+      </div> 
+
+
+
+
+      <!-- footer row > col 3 -->
+      <footer style="background-color: hsl(353.79 81.308% 41.961% / 1);">
+        <p style="text-align: center; margin: 15px; padding: 15px; color: white; ">© 2023 - All right reserved | Designed & Developed by Team Zoetrone | privacy policy & cookies | terms & conditions</p>
+      </footer>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
